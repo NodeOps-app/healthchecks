@@ -125,7 +125,7 @@
                 {% endif %}
             </div>
             {% else %}
-            <pre>{{ body }}</pre>
+            <pre>{{ body|safe }}</pre>
             {% endif %}
             <p class="download">
                 <a href="{% url 'hc-ping-body' check.code ping.n %}">Download Original</a>
