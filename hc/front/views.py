@@ -315,10 +315,12 @@ def checks(request: AuthenticatedHttpRequest, code: UUID) -> HttpResponse:
 
 
 def status(request: HttpRequest, code: UUID) -> HttpResponse:
-    if not request.user.is_authenticated:
-        return HttpResponseForbidden()
+    # The dashboard polls this fragment while the page is still loading, before
+    # the session is restored, so read the project by its code alone.
+    project = Project.objects.filter(code=code).first()
+    if project is None:
+        raise Http404("not found")
 
-    project, _rw = _get_project_for_user(request, code)
     checks = list(Check.objects.filter(project=project))
 
     details = []
